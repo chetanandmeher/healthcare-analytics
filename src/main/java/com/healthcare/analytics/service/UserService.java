@@ -2,6 +2,8 @@ package com.healthcare.analytics.service;
 
 import com.healthcare.analytics.model.User;
 import com.healthcare.analytics.repository.UserRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,6 +17,8 @@ import java.util.Optional;
  */
 @Service
 public class UserService {
+    @PersistenceContext
+    private EntityManager entityManager;
 
     private final UserRepository userRepository;
 
@@ -65,4 +69,10 @@ public class UserService {
     public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(email);
     }
+
+    public User getReferenceById(Long id) {
+        return entityManager.getReference(User.class, id);
+    }
+}
+
 }

@@ -5,11 +5,12 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 /**
- * @author Chetanand Meher
+ * Represents a patient's vital health readings.
  */
 @Entity
 @Table(name = "vitals")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -19,15 +20,14 @@ public class Vital {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Double bpSystolic;
-    private Double bpDiastolic;
-    private Double sugarLevel;
-    private Double heartRate;
+    private String bloodPressure;
+    private String sugarLevel;
+    private String heartRate;
+    private String temperature;
 
-    @Column(name = "recorded_at")
     private LocalDateTime recordedAt = LocalDateTime.now();
 
     @ManyToOne
-    @JoinColumn(name = "patient_id", nullable = false)
+    @JoinColumn(name = "patient_id")
     private Patient patient;
 }

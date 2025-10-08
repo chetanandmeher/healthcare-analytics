@@ -5,11 +5,13 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 /**
+ * Represents a user in the healthcare system.
  * @author Chetanand Meher
  */
 @Entity
 @Table(name = "users")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -19,18 +21,18 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(nullable = false, unique = true, length = 150)
+    @Column(unique = true, nullable = false)
     private String email;
 
     @Column(nullable = false)
     private String password;
 
-    @Column(nullable = false, length = 20)
+    // DOCTOR, PATIENT, ADMIN
+    @Column(nullable = false)
     private String role;
 
-    @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
+
 }
