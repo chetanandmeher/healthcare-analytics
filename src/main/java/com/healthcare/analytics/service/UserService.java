@@ -70,9 +70,11 @@ public class UserService {
         return userRepository.existsByEmail(email);
     }
 
+
     public User getReferenceById(Long id) {
         return entityManager.getReference(User.class, id);
     }
-}
 
 }
+
+

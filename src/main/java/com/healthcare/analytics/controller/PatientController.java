@@ -11,6 +11,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * @author Chetanand Meher
+ */
 @RestController
 @RequestMapping("/api/patients")
 public class PatientController {
@@ -58,5 +61,6 @@ public class PatientController {
 
         return ResponseEntity.ok(response);
     }
+
 
 }

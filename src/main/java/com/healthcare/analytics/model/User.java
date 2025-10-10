@@ -3,6 +3,8 @@ package com.healthcare.analytics.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Represents a user in the healthcare system.
@@ -33,6 +35,9 @@ public class User {
     @Column(nullable = false)
     private String role;
 
-    private LocalDateTime createdAt = LocalDateTime.now();
+    private final LocalDateTime createdAt = LocalDateTime.now();
+
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<Patient> patients = new ArrayList<>();
 
 }
